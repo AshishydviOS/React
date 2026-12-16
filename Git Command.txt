@@ -1,337 +1,57 @@
 
 
-----------------------------------------------------------------------------
-brew update
-
-----------------------------------------------------------------------------
-brew install node
-
-----------------------------------------------------------------------------
-node -v
-	Check Node Version
-
-----------------------------------------------------------------------------
-npm -v
-	Check npm Version
-
-----------------------------------------------------------------------------
-npm = Node Package Manager 
-Manage packages and execute npm commands
-----------------------------------------------------------------------------
-npx = Execute a package command
-Execute a package-provided command
-----------------------------------------------------------------------------
-npm start
-	Purpose: Starts an existing application.
-
-	Executes the start script defined in package.json.
-	Commonly used in older React projects created with Create React App (CRA).
-	Typically opens the application at http://localhost:3000.
-
-{
-  "scripts": {
-    "start": "react-scripts start"
-  }
-}
-
-	Important: 
-	npm start doesn't automatically work in every React project. 
-	The start script must exist in package.json.
-
-----------------------------------------------------------------------------
-npm create-react-app my-app
-	Old way to create React Project:
-
-	1. Creates a React project named my-app.
-	2. Generates the project structure.
-	3. Installs the required dependencies.
-	4. Configures React using Webpack.
-
-	Note: Create React App is deprecated and is no longer recommended for new React projects.
-
-
-----------------------------------------------------------------------------
-npm create vite
-	Vite is a modern frontend build tool.
-	New way to create React Project using Vite and no scope of error here:
-	
-	1. Faster development server startup.
-	2. Fast Hot Module Replacement (HMR).
-	3. Modern development tooling.
-	4. Supports React, Vue, and other frameworks.
-
-
-----------------------------------------------------------------------------
-npm create vite@latest
-	Creates a new project using the latest available version of Vite's project scaffolding tool.
-
-
-----------------------------------------------------------------------------
-npm install
-	Purpose: Installs the dependencies required by your project.
-	When you create a React project, its package.json contains dependencies.
-{
-  "dependencies": {
-    "react": "...",
-    "react-dom": "..."
-  },
-  "devDependencies": {
-    "vite": "..."
-  }
-}
-
-	- Reads package.json.
-	- Resolves the required dependencies.
-	- Downloads and installs packages.
-	- Creates or updates the node_modules folder.
-	- Creates or updates package-lock.json.
-
-----------------------------------------------------------------------------
-
-npm run
-	Execute scripts defined in package.json
-
-----------------------------------------------------------------------------
-
-npm run dev  
-	Purpose: Starts the development server.
-	
-	In a Vite React project, package.json usually contains:
-{
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  }
-}
-
-	npm executes:
-	vite
-
-	The terminal typically displays:
-	VITE ready
-
-	Local: http://localhost:5173/
-
-----------------------------------------------------------------------------
-Difference between npm start and npm run dev
-
-Feature		npm start			npm run dev
-Purpose		Runs the start script	Runs the dev script
-Common usage	Older CRA projects	Modern Vite projects
-Default port	3000 (CRA)			5173 (Vite)
-Script required	start				dev
-React support	Yes				Yes
-Automatically builds 
-production app	No				No
-
-Important: 
-Both commands execute scripts defined in package.json. 
-Their behavior depends on how the project is configured.
-
-
-----------------------------------------------------------------------------------------------------------
-Complete steps to create a React project using Vite
-----------------------------------------------------------------------------------------------------------
-
-	Step 1: Create the project
-npm create vite@latest my-react-app -- --template react
-
-	Step 2: Navigate to the project directory
-cd my-react-app
-
-	Step 3: Install dependencies
-npm install
-
-	Step 4: Start the development server
-npm run dev
-
-	Step 5: Open the application
-http://localhost:5173/
-
-	Step 6: Build the application for production
-	This generates an optimized production build in the dist directory.
-npm run build
-
-
-----------------------------------------------------------------------------------------------------------
-Running React Applications
-----------------------------------------------------------------------------------------------------------
-Command			Usage
-
-npm start			Execute the start script, commonly used in older CRA projects
-npm run dev		Start the development server, commonly used with Vite
-npm run build		Create an optimized production build
-npm run preview		Preview the production build locally, commonly with Vite
-npm test			Run the project's test script
-npm run lint		Run ESLint if the lint script is configured
-npm run			Display available scripts in package.json
-
-----------------------------------------------------------------------------------------------------------
-Installing Packages
-----------------------------------------------------------------------------------------------------------
-Command					Usage
-npm install				Install all dependencies from package.json
-npm i						Short form of npm install
-npm install axios			Install Axios for HTTP API calls
-npm install react-router-dom	Install React Router for navigation
-npm install redux			Install Redux for state management
-npm install @reduxjs/toolkit react-redux		Install Redux Toolkit and React Redux
-npm install zustand			Install Zustand for state management
-npm install @tanstack/react-query			Install TanStack Query for server-state management
-npm install react-hook-form		Install React Hook Form
-npm install zod				Install Zod for schema validation
-npm install lucide-react		Install Lucide React icons
-npm install -D eslint			Install ESLint as a development dependency
-npm install -D prettier		Install Prettier for code formatting
-npm install -D vitest			Install Vitest for testing
-npm install -D @testing-library/react			Install React Testing Library
-
-
-Note: These packages are optional. Install only those required by your application.
-
-----------------------------------------------------------------------------------------------------------
-Package Management
-----------------------------------------------------------------------------------------------------------
-
-
-Command					Usage
-npm install package-name		Install a package
-npm install package-name@latest	Install the latest published version
-npm install package-name@1.2.3	Install a specific version
-npm install -D package-name		Install as a development dependency
-npm install -g package-name		Install a package globally
-npm uninstall package-name		Remove a package
-npm update					Update dependencies within allowed version ranges
-npm update package-name		Update a specific dependency within its allowed range
-npm outdated				Check for outdated dependencies
-npm list					Display installed project dependencies
-npm list --depth=0			Display only top-level installed dependencies
-npm list -g --depth=0			Display globally installed top-level packages
-npm view react version		Check the latest published React version
-
-
-----------------------------------------------------------------------------------------------------------
-Dependency Troubleshooting
-----------------------------------------------------------------------------------------------------------
-Command				Usage
-npm cache verify			Verify npm cache integrity
-npm cache clean --force	Force-clear the npm cache
-npm audit				Check dependencies for known security vulnerabilities
-npm audit fix			Apply compatible security fixes
-npm audit fix --force		Apply fixes that may include breaking dependency changes
-npm dedupe				Reduce duplicate dependencies where possible
-npm prune				Remove extraneous packages from node_modules
-npm ci				Perform a clean installation using package-lock.json
-npm explain package-name	Explain why a dependency is installed
+Fix using SSH authentication
+Recommended for long-term development
 
+SSH avoids entering your username and token repeatedly.
 
-Production tip: 
-Prefer npm ci in CI/CD pipelines because it uses the lockfile for reproducible dependency installation.
+--------------------------------------------------------
+Step 1. Generate SSH key
+ssh-keygen -t ed25519 -C "your-email@example.com"
 
-----------------------------------------------------------------------------------------------------------
-Testing and Code Quality
-----------------------------------------------------------------------------------------------------------
-Command				Usage
-npm test				Run tests using the configured test script
-npm run test			Execute the test script
-npm run test -- --coverage	Run tests with coverage if supported by the test runner
-npm run lint			Check code for linting issues
-npm run lint -- --fix		Automatically fix supported linting issues
-npx prettier . --check	Check code formatting
-npx prettier . --write	Format project files
-npx tsc --noEmit			Type-check TypeScript without generating output
 
+Press Enter to accept the default file location.
 
-Commands such as lint, test, and dev require corresponding scripts or tools to be configured.
+--------------------------------------------------------
+Step 2. Start SSH agent
+eval "$(ssh-agent -s)"
 
-----------------------------------------------------------------------------------------------------------
-npm Configuration and Utilities
-----------------------------------------------------------------------------------------------------------
-Command				Usage
-npm config list			Display npm configuration
-npm config get registry	Check the configured npm registry
-npm config set registry https://registry.npmjs.org/	Configure the official npm registry
-npm root				Display the local node_modules path
-npm root -g			Display the global packages directory
-npm prefix				Display the local project prefix
-npm help				Display npm help
-npm help install			Display documentation for installation
-npx vite --version		Execute Vite to check its version
 
+Add your SSH key:
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 
-----------------------------------------------------------------------------------------------------------
-Top 15 npm Commands to Remember
-----------------------------------------------------------------------------------------------------------
-#	Command			Purpose
-1	node -v			Check Node.js version
-2	npm -v			Check npm version
-3	npm create vite@latest		Create a new project
-4	npm install		Install dependencies
-5	npm run dev		Start development server
-6	npm start			Execute the start script
-7	npm install package-name		Install a package
-8	npm install -D package-name		Install development dependency
-9	npm uninstall package-name		Remove a package
-10	npm run build		Build for production
-11	npm run preview		Preview production build
-12	npm run lint		Check code quality
-13	npm outdated		Check outdated packages
-14	npm audit			Check dependency vulnerabilities
-15	npm ci			Clean dependency installation
+--------------------------------------------------------
+Step 3. Copy your public key
+pbcopy < ~/.ssh/id_ed25519.pub
 
-----------------------------------------------------------------------------------------------------------
-Example: package.json
-----------------------------------------------------------------------------------------------------------
-{
-  "name": "my-react-app",
-  "version": "1.0.0",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "eslint .",
-    "test": "vitest"
-  }
-}
+--------------------------------------------------------
+Step 4. Add SSH key to GitHub
+1. Open GitHub SSH Keys.
+2. Enter a title.
+3. Paste your copied public key.
+4. Click Add SSH key.
 
+--------------------------------------------------------
+Step 5. Change your Git remote URL
+Check your current remote:
+git remote -v
 
-npm run dev
-	Executes: vite
 
-npm run build
-	vite build
+Change HTTPS to SSH:
+git remote set-url origin git@github.com:USERNAME/React.git
 
 
+Replace USERNAME with your GitHub username.
 
+--------------------------------------------------------
+Step 6. Test SSH connection
+ssh -T git@github.com
 
 
+Expected output:
+Hi USERNAME! You've successfully authenticated,
+but GitHub does not provide shell access.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Now push:
+git push origin main
