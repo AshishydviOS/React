@@ -1,0 +1,13 @@
+
+
+React - JS library
+What problem React solve
+What is component based Architecture
+Import and Export (set script type to "module")
+Export and its type (default and namespace)
+Real DOM 
+Virtual DOM created by React JS
+Real DOM vs Virtual DOM
+What is JSX - JavaScript XML
+JSX in short combination HTML + JavaScript
+Old way to create the 

@@ -1,0 +1,7 @@
+
+Topics covered:
+
+- Import and export of properties
+- Create variables in one class and export it other class
+- Different ways of exporting 
+- Ways to import export-variables of other class

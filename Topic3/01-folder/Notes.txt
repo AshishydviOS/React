@@ -1,0 +1,47 @@
+
+
+When we enter command:
+    npm run dev
+
+1. npm starts Vite
+    npm reads package.json and finds:
+    "dev": "vite"
+
+    It starts the Vite development server. 
+    Vite reads vite.config.js for its React and Babel plugin configuration.
+
+
+2. The browser requests the page
+    When you open the URL shown in the terminal, 
+    typically http://localhost:5173, 
+
+    Vite serves index.html.
+
+    The HTML contains a root element and points to the JavaScript entry file:
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+3. The entry file loads its imports
+    The browser requests src/main.jsx. 
+    Vite transforms the JSX and serves the modules needed by its imports:
+
+        react-dom/client library provides createRoot.
+        src/index.css provides the page styles.
+        src/App.jsx provides the App component.
+        
+    These dependencies don’t necessarily download one at a time; 
+    the browser can request modules in parallel.
+
+4. React renders the page
+    In main.jsx:6, React finds the HTML root and renders App:
+        createRoot(document.getElementById('root')).render(<App />)
+    
+    App returns a React fragment containing two div elements. 
+    React adds their headings to the root element, and the CSS styles them.
+
+    npm run dev
+        → package.json: "dev" script
+        → Vite starts and reads vite.config.js
+        → browser requests index.html
+        → main.jsx and its dependencies load
+        → React renders App into #root
