@@ -1,5 +1,20 @@
 
 
+
+----------------------------------------------------------------------------
+	brew Installation
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+
+	Configure PATH
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+	
+	Verify installation
+brew --version
+
 ----------------------------------------------------------------------------
 brew update
 
