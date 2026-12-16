@@ -12,6 +12,9 @@ ssh-keygen -t ed25519 -C "your-email@example.com"
 
 Press Enter to accept the default file location.
 
+Store in:
+/Users/ashish/.ssh/
+
 --------------------------------------------------------
 Step 2. Start SSH agent
 eval "$(ssh-agent -s)"
